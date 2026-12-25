@@ -1,0 +1,282 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c090d;
+  color: #f3e4c6;
+  font-family: 'Courier New', 'Liberation Mono', monospace;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#gl-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #0e0a10;
+  touch-action: none;
+}
+
+#gl-canvas.cursor-pointer { cursor: pointer; }
+#gl-canvas.cursor-grab { cursor: grab; }
+#gl-canvas.cursor-grabbing { cursor: grabbing; }
+#gl-canvas.cursor-zoom-in { cursor: zoom-in; }
+
+/* Subtle warm cozy retro vignette & micro scanline grain */
+#retro-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse at center, rgba(10, 6, 12, 0) 55%, rgba(10, 6, 12, 0.46) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.04) 0px,
+      rgba(0, 0, 0, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Buckshot-style diegetic bottom-center hover prompt */
+#hud-prompt {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  background: rgba(14, 10, 12, 0.90);
+  border: 1px solid rgba(238, 194, 122, 0.62);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+  color: #f8e9cc;
+  padding: 8px 16px;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #000;
+}
+
+#hud-prompt .key-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 6px;
+  background: rgba(235, 185, 102, 0.22);
+  border: 1px solid rgba(235, 185, 102, 0.72);
+  color: #ffde9e;
+  font-weight: bold;
+  font-size: 11.5px;
+}
+
+/* Volume knob floating indicator */
+#hud-volume {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  background: rgba(14, 10, 12, 0.92);
+  border: 1px solid rgba(155, 232, 164, 0.6);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.hud-vol-label {
+  font-size: 11px;
+  color: #bfeac4;
+  letter-spacing: 0.5px;
+}
+
+.hud-vol-bar {
+  width: 110px;
+  height: 10px;
+  background: #231d21;
+  border: 1px solid rgba(155, 232, 164, 0.45);
+  padding: 1px;
+}
+
+#hud-vol-fill {
+  height: 100%;
+  width: 68%;
+  background: linear-gradient(90deg, #52c462, #d8c652);
+}
+
+#hud-vol-pct {
+  font-size: 12px;
+  font-weight: bold;
+  color: #f5ebd4;
+  min-width: 34px;
+  text-align: right;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* Subtle bottom-right diegetic quick dock (mobile / touchpad friendly) */
+#hud-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(14, 10, 12, 0.84);
+  border: 1px solid rgba(238, 194, 122, 0.45);
+  padding: 5px 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.58);
+}
+
+.dock-btn {
+  background: rgba(255, 224, 160, 0.08);
+  border: 1px solid rgba(238, 194, 122, 0.42);
+  color: #f4e2bf;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 8px;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 214, 128, 0.22);
+  border-color: #ffe2a4;
+}
+
+.dock-btn:focus-visible,
+#hud-prompt:focus-visible,
+#hud-dock button:focus-visible {
+  outline: 2px solid #ffe2a4;
+  outline-offset: 2px;
+}
+
+.dock-btn.dock-accent {
+  background: rgba(235, 185, 102, 0.20);
+  color: #ffe2a0;
+}
+
+.dock-btn.dock-quickstart {
+  background: rgba(82, 196, 98, 0.22);
+  border-color: rgba(132, 232, 146, 0.65);
+  color: #dfffe2;
+}
+
+.dock-btn.dock-quickstart:hover {
+  background: rgba(82, 196, 98, 0.36);
+  border-color: #a9f5b3;
+}
+
+.dock-btn.dock-mute {
+  min-width: 32px;
+  text-align: center;
+}
+
+.dock-btn.dock-lang {
+  min-width: 34px;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+.dock-btn.dock-mute[aria-pressed="true"],
+.dock-btn.dock-mute.is-muted {
+  background: rgba(214, 82, 68, 0.24);
+  border-color: rgba(242, 134, 120, 0.72);
+  color: #ffd6d0;
+}
+
+.webgl-context-banner {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: rgba(28, 12, 14, 0.94);
+  border: 1px solid rgba(242, 152, 120, 0.72);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.72);
+  color: #ffe8dc;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 92vw;
+}
+
+.webgl-context-banner button {
+  background: rgba(255, 224, 160, 0.16);
+  border: 1px solid rgba(238, 194, 122, 0.62);
+  color: #ffe6b2;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.webgl-context-banner button:focus-visible {
+  outline: 2px solid #ffe2a4;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hud-prompt,
+  #hud-volume,
+  #hud-dock,
+  .dock-btn,
+  #retro-overlay,
+  #xp-fullscreen-layer {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  #hud-prompt {
+    bottom: 64px;
+    font-size: 11.5px;
+    max-width: 94vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #hud-dock {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 12px;
+    max-width: calc(100vw - 12px);
+    overflow-x: auto;
+    gap: 4px;
+    padding: 4px 5px;
+  }
+  .dock-btn {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  .dock-btn.dock-mute {
+    min-width: 28px;
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D developer showcase &amp; retro-web museum: cozy Soviet apartment, CRT monitor running Windows XP, classic late-90s US web parodies in IE6, chiptune synth, and mini-games.">
+  <meta property="og:title" content="RetroWeb XP — Interactive 3D Room &amp; Retro-Web Showcase">
+  <meta property="og:description" content="Hand-coded 3D apartment with a working Windows XP PC, custom WebGL1 engine, procedural Web Audio synth, and nostalgic late-90s US websites. Pure Vanilla JS, 0 dependencies.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='40' rx='5' fill='%23d4ccb8' stroke='%234a4337' stroke-width='3'/%3E%3Crect x='10' y='14' width='44' height='28' rx='2' fill='%231c69df'/%3E%3Cpath d='M10 34 Q28 24 54 32 L54 42 L10 42 Z' fill='%235eb92c'/%3E%3Crect x='24' y='48' width='16' height='5' fill='%239b9380'/%3E%3Crect x='18' y='53' width='28' height='5' rx='2' fill='%23b5ad98' stroke='%234a4337' stroke-width='2'/%3E%3Ccircle cx='49' cy='45' r='1.8' fill='%2344ef6b'/%3E%3C/svg%3E">
+  <title>RetroWeb XP — Interactive 3D Room &amp; Retro-Web Showcase</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/winxp.css">
+</head>
+<body>
+  <noscript>
+    <div style="padding:24px;max-width:680px;margin:40px auto;background:#1a151b;color:#f3e4c6;border:1px solid #eec27a;font-family:monospace;line-height:1.55;">
+      <h1 style="margin-top:0;color:#ffe2a0;">RetroWeb XP — Interactive 3D Room &amp; Retro-Web Museum</h1>
+      <p>An interactive 3D apartment and retro-computing time capsule: custom WebGL1 engine, procedural Web Audio synthesizer, working Windows XP desktop, and parodies of iconic late-90s &amp; early-2000s US websites — coded from scratch with zero dependencies.</p>
+      <p>Please enable JavaScript in your browser to explore the 3D room and boot up Windows XP.</p>
+      <!-- SYNC: keep contacts below synced with PROFILE in js/config.js -->
+      <p><strong>Links:</strong><br>
+        Telegram: <a href="https://t.me/your_webdev_tg" style="color:#ffd57a;">@your_webdev_tg</a><br>
+        Email: <a href="mailto:hello@webdev-studio.ru" style="color:#ffd57a;">hello@webdev-studio.ru</a><br>
+        GitHub: <a href="https://github.com/your-webdev" style="color:#ffd57a;">github.com/your-webdev</a><br>
+        Website: <a href="https://webdev-studio.ru" style="color:#ffd57a;">https://webdev-studio.ru</a>
+      </p>
+    </div>
+  </noscript>
+  <div id="stage">
+    <canvas id="gl-canvas"></canvas>
+    <div id="retro-overlay"></div>
+
+    <!-- Volume mini HUD badge while adjusting -->
+    <div id="hud-volume" class="hidden">
+      <div class="hud-vol-label">SPEAKER VOLUME</div>
+      <div class="hud-vol-bar"><div id="hud-vol-fill"></div></div>
+      <div id="hud-vol-pct">68%</div>
+    </div>
+
+    <!-- Buckshot-style diegetic hover prompt -->
+    <div id="hud-prompt" class="hidden"></div>
+
+    <!-- Subtle bottom-right retro dock for touchpad / mobile / quick zoom -->
+    <div id="hud-dock" role="toolbar" aria-label="Quick controls">
+      <button type="button" class="dock-btn dock-quickstart" id="dock-quickstart" title="Power on PC and open Retro Web (IE 6)" aria-label="Quick start: power on PC and open Retro Web in IE 6">⚡ Retro Web</button>
+      <button type="button" class="dock-btn" id="dock-look-left" title="Look left (window &amp; Barsik)" aria-label="Look left toward the window and Barsik the cat">◀</button>
+      <button type="button" class="dock-btn" id="dock-look-center" title="Center on desk" aria-label="Return view to center of desk">•</button>
+      <button type="button" class="dock-btn" id="dock-look-right" title="Look right (sideboard &amp; TV)" aria-label="Look right toward the sideboard">▶</button>
+      <button type="button" class="dock-btn dock-accent" id="dock-zoom-mon" title="Zoom monitor to fullscreen" aria-label="Zoom in or out of monitor">⤢ Monitor</button>
+      <button type="button" class="dock-btn" id="dock-garland" title="Switch Soviet fairy lights" aria-label="Cycle Soviet fairy lights mode">✨</button>
+      <button type="button" class="dock-btn dock-mute" id="dock-mute" title="Mute / unmute audio" aria-label="Mute or unmute audio" aria-pressed="false">🔊</button>
+      <button type="button" class="dock-btn dock-lang" id="dock-lang" title="Switch language (EN / RU)" aria-label="Switch language between English and Russian">EN</button>
+    </div>
+
+    <!-- Fullscreen Windows XP Interactive Layer (fades in smoothly when monitor zoomed to 100%) -->
+    <div id="xp-fullscreen-layer" aria-hidden="true"></div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/xp-state.js"></script>
+  <script src="js/xp-canvas.js"></script>
+  <script src="js/xp-dom.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
