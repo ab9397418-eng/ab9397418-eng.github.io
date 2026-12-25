@@ -13,7 +13,7 @@ window.App.I18n = (function () {
       title: 'RetroWeb XP — Interactive 3D Room & Retro-Web Showcase',
       description: 'Interactive 3D developer showcase & retro-web museum: cozy Soviet apartment, CRT monitor running Windows XP, classic late-90s US web parodies in IE6, chiptune synth, and mini-games.',
       ogTitle: 'RetroWeb XP — Interactive 3D Room & Retro-Web Showcase',
-      ogDescription: 'Hand-coded 3D apartment with a working Windows XP PC, custom WebGL1 engine, procedural Web Audio synth, and nostalgic late-90s US websites. Pure Vanilla JS, 0 dependencies.'
+      ogDescription: 'Interactive 3D apartment with a working Windows XP PC, custom WebGL1 engine, procedural Web Audio synth, and nostalgic late-90s US websites. Pure Vanilla JS, 0 dependencies.'
     },
     ru: {
       title: 'RetroWeb XP — Интерактивная 3D-комната и музей ретро-веба',
