@@ -10,7 +10,7 @@ window.App = window.App || {};
     developerName: 'Креативный веб-разработчик',  // ЗАПОЛНИТЬ: ваше имя или роль (RU)
     developerNameEn: 'Creative Web Developer',    // ЗАПОЛНИТЬ: your name or role (EN)
     brandTitle: 'RetroWeb XP',                    // ЗАПОЛНИТЬ: название проекта / витрины
-    telegram: '@your_webdev_tg',                  // ЗАПОЛНИТЬ: ваш Telegram-ник
+    telegram: '@NewerGithub',                     // ЗАПОЛНИТЬ: ваш Telegram-ник
     email: 'hello@webdev-studio.ru',              // ЗАПОЛНИТЬ: ваш Email
     github: 'github.com/your-webdev',             // ЗАПОЛНИТЬ: ваш GitHub
     phone: '+7 (999) 123-45-67',                  // ЗАПОЛНИТЬ: опционально
